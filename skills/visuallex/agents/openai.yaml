@@ -1,0 +1,4 @@
+interface:
+  display_name: "VisualLex 视效辞典"
+  short_description: "把模糊的审美需求变成可执行的网页、演示文稿与海报设计方案"
+  default_prompt: "用 $visuallex 优化作品的层级、留白与交互，直接修改并检查成品。"

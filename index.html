@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisualLex · 视效辞典</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap"><strong><i>✽</i> VisualLex</strong><span>视效辞典</span><button id="open">指令篮　<b id="count">0</b></button></div></header>
+<main class="wrap">
+<section><h1 id="title">动效</h1><small id="total"></small><input id="q" type="search" aria-label="搜索全部词条" placeholder="⌕　搜效果，比如「像心跳」"></section>
+<nav aria-label="效果分类"></nav><div id="grid"></div>
+</main>
+<dialog><form method="dialog"><button aria-label="关闭">×</button></form><h2>指令篮</h2><div id="items"></div>
+<select aria-label="指令风格"><option>简洁指令</option><option>详细说明</option><option>撒娇版</option></select>
+<p id="advice"></p><textarea aria-label="组合指令" readonly></textarea><button id="copy">复制指令</button><button id="clear">清空</button><p role="status"></p></dialog>
+<script src="words.js"></script><script src="visuals.js"></script><script src="app.js"></script></html>

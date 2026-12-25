@@ -1,0 +1,168 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f9f9f6;color:#1d1d21;font:15px Arial,"Noto Sans CJK SC",sans-serif}
+.wrap{width:min(92%,1120px);margin:auto}
+header{border-bottom:1px solid #deded8}
+header div,section,nav,article div{display:flex;align-items:center}
+header div{height:72px;gap:16px}
+strong{font-size:25px;letter-spacing:-1px;display:flex;align-items:center;gap:9px}
+i{font:38px Arial;color:#6341ed}
+header span{border-left:1px solid #ccc;padding-left:16px}
+button,input,select,textarea{font:inherit;border:1px solid #deded9;background:white;color:inherit;padding:9px 16px;border-radius:24px}
+button,select{cursor:pointer}
+button:hover{border-color:#666}
+#open,#copy,nav .active{background:#202025;color:white;border-color:#202025}
+#open,input,article button{margin-left:auto}
+b{color:#cdff70}
+section{gap:12px;margin:30px 0 20px}
+h1{font-size:36px;margin:0;letter-spacing:-1px}
+small{color:#75757c;font:14px monospace}
+input{width:min(350px,52%);padding:12px 19px}
+nav,#items{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:23px}
+nav button,#items button{font-size:14px;padding:7px 15px}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:48px}
+article{background:white;border:1px solid #e1e1dc;border-radius:18px;overflow:hidden}
+article div{padding:15px 17px 0;gap:10px;font-size:19px;font-weight:bold}
+article small{font:12px Arial;letter-spacing:.4px}
+article p{margin:6px 17px 18px;font-size:14px;color:#64646c;line-height:1.6}
+article button{width:32px;height:32px;padding:0;font:22px Arial}
+.on{background:#633eef;color:white;border-color:transparent}
+figure{margin:0;height:clamp(146px,15vw,192px);display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate}
+figure small{position:absolute;top:14px;left:16px;font:12px monospace;color:#252331}
+figure span{display:grid;place-items:center;font:bold 50px Arial;letter-spacing:-2px}
+figure span,figure em,figure span:after{animation:var(--a) 2.6s infinite both}
+.star{font:108px/1 Arial}
+.tile,.flip,.morph{background:#212125;color:white;width:88px;height:88px;border-radius:22px}
+.ring{border-radius:50%;width:42px;height:42px;background:#222}
+.ring:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #222;--a:ripple}
+.bars{display:flex;gap:9px}
+em{width:32px;height:80px;background:#222;border-radius:20px}
+em:nth-child(2){animation-delay:.15s}em:nth-child(3){animation-delay:.3s}
+.paper{position:absolute;width:9px;height:17px;background:var(--color);animation-delay:var(--delay)}
+.type{font: bold 40px monospace;letter-spacing:0;border-right:3px solid;overflow:hidden;white-space:nowrap;animation-timing-function:steps(5)}
+@keyframes ripple{0%,20%{transform:scale(1)}75%,100%{transform:scale(3.6);opacity:0}}
+@keyframes jump{0%,100%,65%{transform:translateY(25px) scaleY(.84)}25%{transform:translateY(-31px)}48%{transform:translateY(25px) scaleY(.8)}56%{transform:translateY(8px)}}
+@keyframes pop{0%,100%{transform:scale(.2);opacity:0}26%{transform:scale(1.15)}43%,80%{transform:scale(1);opacity:1}}
+@keyframes move{0%,100%{transform:translateX(-140px);opacity:0}33%,74%{transform:none;opacity:1}90%{transform:translateX(140px);opacity:0}}
+@keyframes pulse{0%,100%,45%{transform:scale(.78)}23%,67%{transform:scale(1.15)}}
+@keyframes fade{0%,100%{opacity:.05}50%,70%{opacity:1}}
+@keyframes stagger{0%,100%{transform:translateY(60px);opacity:0}30%,75%{transform:none;opacity:1}}
+@keyframes shake{20%,40%,60%{transform:translateX(-9px) rotate(-6deg)}30%,50%{transform:translateX(9px) rotate(6deg)}10%,70%{transform:none}}
+@keyframes flip{0%,100%{transform:perspective(400px) rotateY(0)}50%,70%{transform:perspective(400px) rotateY(180deg);background:#6940ed}}
+@keyframes morph{0%,100%{border-radius:12%}50%{border-radius:50%;transform:rotate(135deg)}}
+@keyframes blur{0%,100%{filter:blur(13px)}45%,70%{filter:none}}
+@keyframes glow{50%{color:white;text-shadow:0 0 12px white,0 0 32px #8114ff}}
+@keyframes type{0%,100%{width:0}55%,85%{width:5ch}}
+@keyframes rain{from{transform:translateY(-120px)}to{transform:translateY(125px) rotate(400deg)}}
+@keyframes roll{0%,100%{transform:translateY(28px);opacity:0}40%,75%{transform:none;opacity:1}}
+dialog{width:min(92%,520px);border:none;border-radius:22px;padding:26px}
+dialog::backdrop{background:#18152866}
+form{float:right}h2{margin-top:4px}
+textarea{display:block;width:100%;height:164px;resize:vertical;line-height:1.7;margin:14px 0;border-radius:12px}
+#clear{margin-left:10px}
+@media(max-width:920px){#grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){#grid{grid-template-columns:1fr}header span{display:none}section{flex-wrap:wrap}input{width:100%}nav button{padding:6px 10px}figure{height:175px}}
+@media(prefers-reduced-motion:reduce){figure * ,figure span:after{animation-play-state:paused!important;animation-delay:-1.3s!important}}
+figure .bars{display:flex;animation:none}
+figure .ring{position:relative}
+figure .type{display:block}
+/* Miniature examples */
+figure.example{background:var(--tone)}
+.example div{padding:15px 21px;display:block;border-radius:14px;background:#ffffffed;box-shadow:0 7px 22px #18172512;max-width:95%;font-weight:500}
+.example span{display:block;white-space:pre;font:500 16px/1.55 Arial,"Noto Sans CJK SC",sans-serif;letter-spacing:0;animation:none;text-align:center}
+.example span+span{font-size:14px;color:#494952}
+[data-name="底部导航"] div,[data-name="底部面板"] div,[data-name="单手可达"] div{align-self:end;width:91%;border-radius:15px 15px 0 0}
+[data-name="页眉"] div,[data-name="横幅"] div{align-self:start;width:100%;border-radius:0}
+[data-name="浮动按钮"] div{align-self:end;justify-self:end;background:none;box-shadow:none}
+[data-name="浮动按钮"] span,[data-name="旋钮"] span,[data-name="图形化"] span,[data-name="扁平"] span,[data-name="响应式适配"] span{font-size:29px}
+[data-name="状态点"] span,[data-name="迷你折线"] span,[data-name="即时反馈"] span{color:#076952}
+[data-name="热力图"] span,[data-name="骨架屏"] span{font-family:monospace;color:#6344aa}
+[data-name="占位符"] span{color:#787884}
+[data-name="轻提示"] div,[data-name="一键直达"] div{background:#222;color:white;border-radius:30px}
+[data-name="缎带"] div{transform:rotate(-26deg);background:#ba253d;color:white;border-radius:0}
+[data-name="主视觉"] span:first-child,[data-name="信息层级"] span:first-child,[data-name="首屏给答案"] span:first-child{font-size:30px;font-weight:bold}
+[data-name="信息层级"] span:last-child{font-size:11px}
+[data-name="信息层级"] span,[data-name="杂志排版"] span{text-align:left}
+[data-name="手风琴"] span,[data-name="下拉"] span{text-align:left;border-bottom:1px solid #ddd;padding:4px}
+[data-name="卡片分层"] div{padding:28px 50px;box-shadow:6px 7px #6654ed,12px 14px #222}
+[data-name="玻璃拟态"],[data-name="清透水感"]{background:radial-gradient(circle at 30% 33%,#7844fe 0 18%,transparent 19%),radial-gradient(circle at 68% 72%,#f44075 0 20%,transparent 21%),#ffa782}
+[data-name="玻璃拟态"] div,[data-name="清透水感"] div{padding:26px 48px;background:#ffffff60;backdrop-filter:blur(12px);border:1px solid white}
+[data-name="新拟态"],[data-name="新拟态"] div{background:#e0e5ec}
+[data-name="新拟态"] div{box-shadow:7px 7px 15px #adb7c8,-7px -7px 15px white;border-radius:50%;padding:20px 25px}
+[data-name="黏土拟态"] div,[data-name="果冻弹簧感"] div{border-radius:35px;background:#ffa3ce;box-shadow:inset -8px -9px 12px #ae356380,inset 7px 8px 10px #fff9,4px 10px 12px #78214836}
+[data-name="拟物"] div{background:linear-gradient(#999,#fafafa 42%,#bbb);border:3px outset #ccc;box-shadow:0 5px 0 #555}
+[data-name="粗野主义"] div{border:4px solid;border-radius:0;box-shadow:6px 6px;background:#ffef38}
+[data-name="粗野主义"] span,[data-name="花里胡哨"] span{font:bold 32px Arial}
+[data-name="赛博朋克"],[data-name="霓虹夜色"]{background:#16132a}
+[data-name="赛博朋克"] div,[data-name="霓虹夜色"] div{background:none;color:#65fffb;text-shadow:2px 2px #ff3c85,0 0 10px #09e}
+[data-name="霓虹夜色"] div{border:2px solid #ffa6ff;box-shadow:0 0 22px #ff42d6}
+[data-name="杂志排版"] span:first-child{font:italic 38px Georgia,serif;border-bottom:1px solid}
+[data-name="极简"],[data-name="留白呼吸感"]{background:#f4f3ed}
+[data-name="留白呼吸感"] div,[data-name="极简"] div,[data-name="扁平"] div,[data-name="焦点唯一"] div,[data-name="视差"] div{background:none;box-shadow:none}
+[data-name="焦点唯一"] span{font-size:32px}
+[data-name="华丽有层次"] div{background:#35244a;border:5px double #e9cd8a;color:#e9cd8a}
+[data-name="华丽有层次"] span,[data-name="彩绘玻璃"] span,[data-name="黏土拟态"] span{font-size:34px}
+[data-name="手账拼贴"] div,[data-name="花里胡哨"] div{transform:rotate(-9deg);border-radius:0;box-shadow:6px 8px #ff6896,-8px -6px #faff9c}
+[data-name="奶油柔光"]{background:radial-gradient(ellipse,#fff,#ffe1b7)}
+[data-name="奶油柔光"] div{color:#92614d;box-shadow:0 0 40px #fff}
+[data-name="彩绘玻璃"]{background:repeating-conic-gradient(#282743 0 2deg,#f27776 2deg 27deg,#343243 27deg 29deg,#647fca 29deg 60deg)}
+[data-name="满版沉浸"],[data-name="纸雕立体书"]{background:linear-gradient(150deg,transparent 50%,#43665f 51%),linear-gradient(32deg,#79b8ab 45%,#ffe6a2 46%)}
+[data-name="满版沉浸"] div,[data-name="纸雕立体书"] div{background:none;color:white;text-shadow:0 3px 5px #234;box-shadow:none}
+[data-name="满版沉浸"] span,[data-name="纸雕立体书"] span{font-size:34px;font-family:serif}
+[data-name="蕾丝缎带"] div{border:5px dotted #d06182;color:#ac3656}
+[data-name="等距"] div{transform:rotate(30deg) skew(-30deg);border-radius:0;box-shadow:5px 7px #7860c3,10px 14px #5743a2}
+[data-name="视差"] span{font-size:28px;animation:drift 5s ease infinite alternate}
+[data-name="视差"] span+span{animation-duration:2s}
+[data-name="滑块穿行"] span+span{animation:drift 2s ease infinite alternate}
+[data-name="果冻弹簧感"] div{animation:pop 2.6s infinite}
+@keyframes drift{from{transform:translateX(-12px)}to{transform:translateX(35px)}}
+#grid article small{overflow-wrap:anywhere;min-width:0}
+article button{flex:none}
+#grid article>div{font-size:17px}
+#grid article>div small{max-width:45%}
+#advice{line-height:1.6;color:#723604}
+@media(prefers-reduced-motion:reduce){figure.example *{animation:none!important}}
+@media(max-width:620px){article button{width:42px;height:42px}header{position:sticky;top:0;background:#f9f9f6;z-index:2}}
+header strong i{margin-right:5px}
+article small{margin-left:7px}
+nav button{margin:2px}
+section small{margin-left:8px}
+#items button{margin:3px}
+#items{max-height:22vh;overflow:auto}
+dialog{max-height:90vh;overflow:auto}
+@media(max-width:620px){section input{margin-top:10px}dialog{padding:16px}textarea{height:135px}}
+.example .live{font:14px/1.7 Arial,"Noto Sans CJK SC",sans-serif;text-align:center}
+.live button,.live input,.live select{margin:0;cursor:pointer;vertical-align:middle;font-size:14px;accent-color:#603bc9}
+.live button{width:auto;height:36px;padding:0 12px}
+.live input[type=range]{padding:0;max-width:70%}
+.live output{display:inline-block;min-width:38px}
+.live input[type=checkbox],.live input[type=radio]{width:17px;height:17px}
+.live input[role=switch]{appearance:none;-webkit-appearance:none;position:relative;padding:0;width:50px;height:28px;background:#777}
+.live input[role=switch]:checked{background:#6042ea}
+.live input[role=switch]:before{position:absolute;content:"";left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:white;transition:.25s}
+.live input[role=switch]:checked:before{transform:translateX(21px)}
+.live summary{cursor:pointer;font-weight:bold}
+.live details{text-align:left;min-width:140px}
+.live details+details{margin-top:6px}
+.live button[aria-pressed=true],[data-name="浮动按钮"] button{background:#222;color:white}
+[data-name="浮动按钮"] button{border-radius:50%;width:46px;height:46px;font-size:22px}
+[data-name="底部导航"] .live{padding:9px 0}
+[data-name="底部导航"] button{padding:0 6px;font-size:13px}
+[data-name="滑块穿行"] .live,[data-name="分段控件"] .live{position:relative;padding:0;isolation:isolate}
+[data-name="滑块穿行"] .live:before,[data-name="分段控件"] .live:before{position:absolute;inset:0 auto 0 0;content:"";width:33.333%;background:#242229;transform:translateX(var(--x));transition:transform .32s;border-radius:13px;z-index:-1}
+[data-name="滑块穿行"] button,[data-name="分段控件"] button{width:58px;height:42px;background:none!important;border:0}
+.live progress,.live svg{accent-color:#186c50;vertical-align:middle}
+.live i{display:inline-block;border-radius:9px;background:#6344bf;width:11px;height:11px;margin:2px}
+[data-name="热力图"] .live{display:grid;grid-template-columns:repeat(9,1fr)}
+[data-name="热力图"] i{border-radius:2px}
+[data-name="状态点"] i{background:#12884c}
+[data-name="状态点"] i+i{background:#aaa}
+[data-name="轮播圆点"] i{background:#bbb}
+[data-name="轮播圆点"] i:nth-child(2){width:36px;background:#242433}
+[data-name="骨架屏"] i{display:block;background:#cecfd8;width:155px;margin:8px}
+[data-name="骨架屏"] i:first-child{width:65px;height:16px}
+[data-name="骨架屏"] i:last-child{width:108px}
+[data-name="便当格"] .live{display:grid;grid-template-columns:repeat(3,46px)}
+[data-name="便当格"] i{height:36px;width:auto}
+[data-name="便当格"] i:first-child{grid-row:span 2;height:auto}
+[data-name="便当格"] i:last-child{grid-column:span 2;background:#f98c67}
+@media(max-width:360px){.example .live{padding:8px}.live button{padding:0 6px}}
